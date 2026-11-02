@@ -21,7 +21,7 @@
 	#url = https://gogs.iprospective.fr/iProspective/dolibarr-module-abricot.git
 	url = gitlab:dolibarr/dolibarr-module-abricot.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-abricot.git
-	branch = 16.0-mmi
+	branch = 19.0-mmi
 [submodule "htdocs/custom/aproximite"]
 	path = htdocs/custom/aproximite
 	#url = https://gogs.iprospective.fr/iProspective/dolibarr-module-aproximite.git
@@ -72,7 +72,7 @@
 	#url = https://gogs.iprospective.fr/iProspective/dolibarr-module-milestone.git
 	url = gitlab:dolibarr/dolibarr-module-milestone.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-milestone.git
-	branch = 16.0-mmi
+	branch = 19.0-mmi
 [submodule "htdocs/custom/stocktransfers"]
 	path = htdocs/custom/stocktransfers
 	#url = https://github.com/caos30/dolibarr_stocktransfers_module.git
@@ -92,7 +92,7 @@
 	#url = https://gogs.iprospective.fr/iProspective/dolibarr-module-supplierorderfromorder.git
 	url = gitlab:dolibarr/dolibarr-module-supplierorderfromorder.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-supplierorderfromorder.git
-	branch = 16.0-mmi
+	branch = 19.0-mmi
 [submodule "htdocs/custom/zenfusionmaps"]
 	path = htdocs/custom/zenfusionmaps
 	#url = https://github.com/GPCsolutions/zenfusionmaps.git
@@ -111,7 +111,7 @@
 	#url = https://gogs.iprospective.fr/iProspective/dolibarr-module-propalehistory.git
 	url = gitlab:dolibarr/dolibarr-module-propalehistory.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-propalehistory.git
-	branch = 16.0-mmi
+	branch = 19.0-mmi
 [submodule "htdocs/custom/listincsv"]
 	path = htdocs/custom/listincsv
 	#url = https://gogs.iprospective.fr/iProspective/dolibarr-module-listincsv.git
@@ -123,7 +123,7 @@
 	#url = https://gogs.iprospective.fr/iProspective/dolibarr-module-subtotal.git
 	url = gitlab:dolibarr/dolibarr-module-subtotal.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-subtotal.git
-	branch = 18.0-mmi
+	branch = 19.0-mmi
 [submodule "htdocs/custom/discountrules"]
 	path = htdocs/custom/discountrules
 	#url = https://github.com/ATM-Consulting/dolibarr_module_discountrules.git
@@ -184,7 +184,7 @@
 	#url = https://gogs.iprospective.fr/iProspective/dolibarr-module-mmiavisverifies.git
 	url = gitlab:dolibarr/dolibarr-module-mmiavisverifies.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-mmiavisverifies.git
-	branch = 16.0
+	branch = 19.0
 [submodule "htdocs/custom/mmicrm"]
 	path = htdocs/custom/mmicrm
 	#url = https://gogs.iprospective.fr/iProspective/dolibarr-module-mmicrm.git
