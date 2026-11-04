@@ -304,3 +304,7 @@
 	url = gitlab@repos.iprospective.net:iprospective/dolibarr/dolibarr-module-relatedproducts.git
 	branch = 20.0-mmi
 
+[submodule "htdocs/custom/mmiatombox"]
+	path = htdocs/custom/mmiatombox
+	url = gitlab:dolibarr/dolibarr-module-mmiatombox.git
+	branch = 20.0
