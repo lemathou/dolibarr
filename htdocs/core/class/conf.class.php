@@ -400,13 +400,21 @@ class Conf
 				}
 			}
 
-			// Object $mc
-			if (!defined('NOREQUIREMC') && isModEnabled('multicompany')) {
+			// Object $mc, provided by the enabled multi-entity module
+			if (!defined('NOREQUIREMC') && isMultiEntity()) {
 				global $mc;
-				$ret = @dol_include_once('/multicompany/class/actions_multicompany.class.php');
-				if ($ret) {
-					$mc = new ActionsMulticompany($db);
-					$this->mc = $mc;
+				if (isModEnabled('multientity')) {
+					$ret = @dol_include_once('/multientity/class/actions_multientity.class.php');
+					if ($ret) {
+						$mc = new ActionsMultientity($db);
+						$this->mc = $mc;
+					}
+				} else {
+					$ret = @dol_include_once('/multicompany/class/actions_multicompany.class.php');
+					if ($ret) {
+						$mc = new ActionsMulticompany($db);
+						$this->mc = $mc;
+					}
 				}
 			}
 
@@ -1035,7 +1043,7 @@ class Conf
 			}
 
 			// Object $mc
-			if (!defined('NOREQUIREMC') && isModEnabled('multicompany')) {
+			if (!defined('NOREQUIREMC') && isMultiEntity()) {
 				if (is_object($mc)) {
 					$mc->setValues($this);
 				}
