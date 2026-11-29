@@ -641,7 +641,7 @@ if (($action == "create") || ($action == "edit")) {
 	print dol_escape_htmltag($object->email_alert);
 	print "</td></tr>";
 
-	if (isModEnabled('multicompany')) {
+	if (isMultiEntity()) {
 		print '<tr><td>';
 		print $langs->trans('Entity')."</td><td>";
 		if (empty($object->entity)) {

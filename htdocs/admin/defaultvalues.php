@@ -308,7 +308,7 @@ if ($mode != 'focus' && $mode != 'mandatory') {
 	print_liste_field_titre($textvalue, $_SERVER["PHP_SELF"], 'value', '', $param, '', $sortfield, $sortorder);
 }
 // Entity
-if (isModEnabled('multicompany') && !$user->entity) {
+if (isMultiEntity() && !$user->entity) {
 	print_liste_field_titre("Entity", $_SERVER["PHP_SELF"], 'entity,page', '', $param, '', $sortfield, $sortorder);
 } else {
 	print_liste_field_titre("", $_SERVER["PHP_SELF"], '', '', $param, '', $sortfield, $sortorder);
@@ -337,7 +337,7 @@ if ($mode != 'focus' && $mode != 'mandatory') {
 	print '</td>';
 }
 // Limit to superadmin
-if (isModEnabled('multicompany') && !$user->entity) {
+if (isMultiEntity() && !$user->entity) {
 	print '<td>';
 	print '<input type="text" class="flat" size="1" disabled name="entity" value="' . $conf->entity . '">'; // We see environment, but to change it we must switch on other entity
 	print '</td>';
@@ -385,7 +385,7 @@ if (!is_array($result) && $result < 0) {
 
 		// Multicompany
 		print '<td>';
-		if (isModEnabled('multicompany')) {
+		if (isMultiEntity()) {
 			print dol_escape_htmltag($defaultvalue->entity);
 		}
 		print '</td>';

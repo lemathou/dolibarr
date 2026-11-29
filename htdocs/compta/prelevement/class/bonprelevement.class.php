@@ -1073,7 +1073,7 @@ class BonPrelevement extends CommonObject
 						dol_mkdir($dir);
 					}
 
-					if (isModEnabled('multicompany')) {
+					if (isMultiEntity()) {
 						$labelentity = $conf->entity;
 						$this->filename = $dir . '/' . $ref . '-' . $labelentity . '.xml';
 					} else {

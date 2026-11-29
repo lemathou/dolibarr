@@ -227,7 +227,7 @@ if ($object->id > 0) {
 	}
 
 	// Multicompany
-	if (isModEnabled('multicompany') && is_object($mc) && empty($conf->global->MULTICOMPANY_TRANSVERSE_MODE) && $conf->entity == 1 && $user->admin && !$user->entity) {
+	if (isMultiEntity() && is_object($mc) && empty($conf->global->MULTICOMPANY_TRANSVERSE_MODE) && $conf->entity == 1 && $user->admin && !$user->entity) {
 		$mc->getInfo($object->entity);
 		print "<tr>".'<td class="titlefield">'.$langs->trans("Entity").'</td>';
 		print '<td class="valeur">'.dol_escape_htmltag($mc->label);

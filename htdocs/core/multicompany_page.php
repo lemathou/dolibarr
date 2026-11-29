@@ -92,7 +92,7 @@ print '<div>';
 //print '<br>';
 
 
-if (!isModEnabled('multicompany')) {
+if (!isMultiEntity()) {
 	$langs->load("admin");
 	$bookmarkList .= '<br><span class="opacitymedium">'.$langs->trans("WarningModuleNotActive", $langs->transnoentitiesnoconv("MultiCompany")).'</span>';
 	$bookmarkList .= '<br><br>';

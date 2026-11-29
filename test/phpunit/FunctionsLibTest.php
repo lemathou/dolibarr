@@ -1165,6 +1165,30 @@ class FunctionsLibTest extends PHPUnit\Framework\TestCase
 	}
 
 	/**
+	 * testIsMultiEntity
+	 *
+	 * @return	void
+	 */
+	public function testIsMultiEntity()
+	{
+		global $conf;
+
+		$savmodules = $conf->modules;
+
+		unset($conf->modules['multicompany'], $conf->modules['multientity']);
+		$this->assertFalse(isMultiEntity(), 'No multi-entity module enabled');
+
+		$conf->modules['multicompany'] = 'multicompany';
+		$this->assertTrue(isMultiEntity(), 'Module multicompany enabled');
+
+		unset($conf->modules['multicompany']);
+		$conf->modules['multientity'] = 'multientity';
+		$this->assertTrue(isMultiEntity(), 'Module multientity enabled');
+
+		$conf->modules = $savmodules;
+	}
+
+	/**
 	 * testVerifCond
 	 *
 	 * @return	void

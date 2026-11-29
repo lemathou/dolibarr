@@ -79,7 +79,7 @@ print '<td class="center">'.$form->textwithpicto($langs->trans("Totalizable"), $
 print '<td class="center">'.$form->textwithpicto($langs->trans("CssOnEdit"), $langs->trans("HelpCssOnEditDesc")).'</td>';
 print '<td class="center">'.$form->textwithpicto($langs->trans("CssOnView"), $langs->trans("HelpCssOnViewDesc")).'</td>';
 print '<td class="center">'.$form->textwithpicto($langs->trans("CssOnList"), $langs->trans("HelpCssOnListDesc")).'</td>';
-if (isModEnabled('multicompany')) {
+if (isMultiEntity()) {
 	print '<td class="center">'.$langs->trans("Entity").'</td>';
 }
 print '<td width="80">&nbsp;</td>';
@@ -134,7 +134,7 @@ if (isset($extrafields->attributes[$elementtype]['type']) && is_array($extrafiel
 		// CSS list
 		print '<td class="center tdoverflowmax100" title="'.dol_escape_htmltag($extrafields->attributes[$elementtype]['csslist'][$key]).'">'.dol_escape_htmltag($extrafields->attributes[$elementtype]['csslist'][$key])."</td>\n";
 		// Multicompany
-		if (isModEnabled('multicompany')) {
+		if (isMultiEntity()) {
 			print '<td class="center">';
 			if (empty($extrafields->attributes[$elementtype]['entityid'][$key])) {
 				print $langs->trans("All");
@@ -161,7 +161,7 @@ if (isset($extrafields->attributes[$elementtype]['type']) && is_array($extrafiel
 	}
 } else {
 	$colspan = 17;
-	if (isModEnabled('multicompany')) {
+	if (isMultiEntity()) {
 		$colspan++;
 	}
 

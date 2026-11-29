@@ -229,6 +229,26 @@ function isModEnabled($module)
 }
 
 /**
+ * Is a module managing several entities (multi-company) enabled
+ *
+ * Use this function instead of isModEnabled('multicompany'), so the core works with any multi-entity module.
+ *
+ * @return	boolean		True if one of the modules managing several entities is enabled
+ */
+function isMultiEntity()
+{
+	$multientitymodules = array('multicompany', 'multientity');
+
+	foreach ($multientitymodules as $module) {
+		if (isModEnabled($module)) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
  * Return a DoliDB instance (database handler).
  *
  * @param   string	$type		Type of database (mysql, pgsql...)
@@ -8435,7 +8455,7 @@ function getCommonSubstitutionArray($outputlangs, $onlykey = 0, $exclude = null,
 		));
 	}
 
-	if (isModEnabled('multicompany')) {
+	if (isMultiEntity()) {
 		$substitutionarray = array_merge($substitutionarray, array('__ENTITY_ID__' => $conf->entity));
 	}
 	if ((empty($exclude) || !in_array('system', $exclude)) && (empty($include) || in_array('user', $include))) {
