@@ -276,3 +276,7 @@
 	path = htdocs/custom/doliappointments
 	url = gitlab:dolibarr/dolibarr-module-doliappointments.git
 	branch = 19.0-mmi
+[submodule "htdocs/custom/mmiinventory"]
+	path = htdocs/custom/mmiinventory
+	url = gitlab:dolibarr/dolibarr-module-mmiinventory.git
+	branch = 19.0
