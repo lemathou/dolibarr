@@ -280,3 +280,7 @@
 	path = htdocs/custom/mmiinventory
 	url = gitlab:dolibarr/dolibarr-module-mmiinventory.git
 	branch = 19.0
+[submodule "htdocs/custom/mmiexchanges"]
+	path = htdocs/custom/mmiexchanges
+	url = gitlab:dolibarr/dolibarr-module-mmiexchanges.git
+	branch = 19.0
