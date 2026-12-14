@@ -22,18 +22,18 @@
 	path = htdocs/custom/aproximite
 	url = gitlab:dolibarr/dolibarr-module-aproximite.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-aproximite.git
-	branch = 16.0-mmi
+	branch = 19.0-mmi
 [submodule "htdocs/custom/bompdf"]
 	path = htdocs/custom/bompdf
 	url = gitlab:dolibarr/dolibarr-module-bompdf.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-bompdf.git
-	branch = 16.0-mmi
+	branch = 19.0-mmi
 [submodule "htdocs/custom/contacttracking"]
 	path = htdocs/custom/contacttracking
 	#url = https://dev.altairis.net/altairisfr/contacttracking_inovea.git
 	url = gitlab:dolibarr/dolibarr-module-contacttracking.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-contacttracking.git
-	branch = 16.0-mmi
+	branch = 19.0-mmi
 [submodule "htdocs/custom/dropdownmenu"]
 	path = htdocs/custom/dropdownmenu
 	#url = https://github.com/BB2A-Anthony/dolibarr_dropdownmenu.git
@@ -45,7 +45,7 @@
 	#url = https://github.com/ATM-Consulting/dolibarr_module_externalaccess.git
 	url = gitlab:dolibarr/dolibarr-module-externalaccess.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-externalaccess.git
-	branch = 16.0-mmi
+	branch = 19.0-mmi
 [submodule "htdocs/custom/inventory"]
 	path = htdocs/custom/inventory
 	url = gitlab:dolibarr/dolibarr-module-inventory.git
@@ -55,7 +55,7 @@
 	path = htdocs/custom/margincontrol
 	url = gitlab:dolibarr/dolibarr-module-margincontrol.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-margincontrol.git
-	branch = 16.0-mmi
+	branch = 19.0-mmi
 [submodule "htdocs/custom/milestone"]
 	path = htdocs/custom/milestone
 	url = gitlab:dolibarr/dolibarr-module-milestone.git
@@ -66,12 +66,12 @@
 	#url = https://github.com/caos30/dolibarr_stocktransfers_module.git
 	url = gitlab:dolibarr/dolibarr-module-stocktransfers.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-stocktransfers.git
-	branch = 16.0-mmi
+	branch = 19.0-mmi
 [submodule "htdocs/custom/multismtp"]
 	path = htdocs/custom/multismtp
 	url = gitlab:dolibarr/dolibarr-module-multismtp.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-multismtp.git
-	branch = 16.0-mmi
+	branch = 19.0-mmi
 [submodule "htdocs/custom/supplierorderfromorder"]
 	path = htdocs/custom/supplierorderfromorder
 	#url = https://github.com/ATM-Consulting/dolibarr_module_supplierorderfromorder.git
@@ -83,12 +83,12 @@
 	#url = https://github.com/GPCsolutions/zenfusionmaps.git
 	url = gitlab:dolibarr/dolibarr-module-zenfusionmaps.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-zenfusionmaps.git
-	branch = 16.0-mmi
+	branch = 19.0-mmi
 [submodule "htdocs/custom/attachments"]
 	path = htdocs/custom/attachments
 	url = gitlab:dolibarr/dolibarr-module-attachments.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-attachments.git
-	branch = 16.0-mmi
+	branch = 19.0-mmi
 [submodule "htdocs/custom/propalehistory"]
 	path = htdocs/custom/propalehistory
 	url = gitlab:dolibarr/dolibarr-module-propalehistory.git
@@ -98,7 +98,7 @@
 	path = htdocs/custom/listincsv
 	url = gitlab:dolibarr/dolibarr-module-listincsv.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-listincsv.git
-	branch = 18.0-mmi
+	branch = 19.0-mmi
 [submodule "htdocs/custom/subtotal"]
 	path = htdocs/custom/subtotal
 	url = gitlab:dolibarr/dolibarr-module-subtotal.git
@@ -109,17 +109,17 @@
 	#url = https://github.com/ATM-Consulting/dolibarr_module_discountrules.git
 	url = gitlab:dolibarr/dolibarr-module-discountrules.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-discountrules.git
-	branch = 18.0-mmi
+	branch = 19.0-mmi
 [submodule "htdocs/custom/btp"]
 	path = htdocs/custom/btp
 	url = gitlab:dolibarr/dolibarr-module-btp.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-btp.git
-	branch = 16.0-mmi
+	branch = 19.0-mmi
 [submodule "htdocs/custom/nomenclature"]
 	path = htdocs/custom/nomenclature
 	url = gitlab:dolibarr/dolibarr-module-nomenclature.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-nomenclature.git
-	branch = 16.0-mmi
+	branch = 19.0-mmi
 [submodule "htdocs/custom/mmicommon"]
 	path = htdocs/custom/mmicommon
 	url = gitlab:dolibarr/dolibarr-module-mmicommon.git
