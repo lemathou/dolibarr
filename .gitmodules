@@ -149,7 +149,7 @@
 	path = htdocs/custom/mmiatelier
 	url = gitlab:dolibarr/dolibarr-module-mmiatelier.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-mmiatelier.git
-	branch = 16.0
+	branch = 19.0
 [submodule "htdocs/custom/mmiavisverifies"]
 	path = htdocs/custom/mmiavisverifies
 	url = gitlab:dolibarr/dolibarr-module-mmiavisverifies.git
