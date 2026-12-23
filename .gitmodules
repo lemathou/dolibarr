@@ -166,7 +166,7 @@
 	#url = https://gogs.iprospective.fr/iProspective/dolibarr-module-mbietransactions.git
 	url = gitlab:dolibarr/dolibarr-module-mbietransactions.git
 	#url = https://gitlab.iprospective.fr/iprospective/dolibarr/dolibarr-module-mbietransactions.git
-	branch = 20.0
+	branch = 20.0-mmi
 [submodule "htdocs/custom/mmiatelier"]
 	path = htdocs/custom/mmiatelier
 	#url = https://gogs.iprospective.fr/iProspective/dolibarr-module-mmiatelier.git
@@ -308,3 +308,35 @@
 	path = htdocs/custom/mmiatombox
 	url = gitlab:dolibarr/dolibarr-module-mmiatombox.git
 	branch = 20.0
+[submodule "htdocs/custom_community"]
+	path = htdocs/custom_community
+	url = gitlab:dolibarr/dolibarr-community-modules.git
+	branch = 20.0-mmi
+[submodule "htdocs/custom/doliappointments"]
+	path = htdocs/custom/doliappointments
+	url = gitlab:dolibarr/dolibarr-module-doliappointments.git
+	branch = 20.0-mmi
+[submodule "htdocs/custom/mmicallassist"]
+	path = htdocs/custom/mmicallassist
+	url = gitlab:dolibarr/dolibarr-module-mmicallassist.git
+	branch = 20.0
+[submodule "htdocs/custom/mmiexchanges"]
+	path = htdocs/custom/mmiexchanges
+	url = gitlab:dolibarr/dolibarr-module-mmiexchanges.git
+	branch = 20.0
+[submodule "htdocs/custom/mmiinventory"]
+	path = htdocs/custom/mmiinventory
+	url = gitlab:dolibarr/dolibarr-module-mmiinventory.git
+	branch = 20.0
+[submodule "htdocs/custom/mmimail"]
+	path = htdocs/custom/mmimail
+	url = gitlab:dolibarr/dolibarr-module-mmimail.git
+	branch = 20.0
+[submodule "htdocs/custom/mmimenu"]
+	path = htdocs/custom/mmimenu
+	url = gitlab:dolibarr/dolibarr-module-mmimenu.git
+	branch = 20.0
+[submodule "htdocs/custom/ylvfournisseurpricepisceen"]
+	path = htdocs/custom/ylvfournisseurpricepisceen
+	url = gitlab:dolibarr/dolibarr-module-ylvfournisseurpricepisceen.git
+	branch = 20.0-mmi

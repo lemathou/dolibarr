@@ -135,7 +135,7 @@ class InterfaceWorkflowManager extends DolibarrTriggers
 			dol_syslog("Trigger '".$this->name."' for action '$action' launched by ".__FILE__.". id=".$object->id);
 			if (isModEnabled("propal") && !empty($conf->workflow->enabled) && getDolGlobalString('WORKFLOW_ORDER_CLASSIFY_BILLED_PROPAL')) {
 				$object->fetchObjectLinked('', 'propal', $object->id, $object->element);
-				if (!empty($object->linkedObjects)) {
+				if (!empty($object->linkedObjects['propal'])) {	// MMI RM3792 : la clé peut manquer (commande liée sans devis)
 					$totalonlinkedelements = 0;
 					foreach ($object->linkedObjects['propal'] as $element) {
 						if ($element->statut == Propal::STATUS_SIGNED || $element->statut == Propal::STATUS_BILLED) {
@@ -160,7 +160,7 @@ class InterfaceWorkflowManager extends DolibarrTriggers
 			// First classify billed the order to allow the proposal classify process
 			if (isModEnabled('order') && !empty($conf->workflow->enabled) && getDolGlobalString('WORKFLOW_INVOICE_AMOUNT_CLASSIFY_BILLED_ORDER')) {
 				$object->fetchObjectLinked('', 'commande', $object->id, $object->element);
-				if (!empty($object->linkedObjects)) {
+				if (!empty($object->linkedObjects['commande'])) {	// MMI RM3792 : la clé peut manquer (commande liée sans devis)
 					$totalonlinkedelements = 0;
 					foreach ($object->linkedObjects['commande'] as $element) {
 						if ($element->statut == Commande::STATUS_VALIDATED || $element->statut == Commande::STATUS_SHIPMENTONPROCESS || $element->statut == Commande::STATUS_CLOSED) {
@@ -179,7 +179,7 @@ class InterfaceWorkflowManager extends DolibarrTriggers
 			// Second classify billed the proposal.
 			if (isModEnabled("propal") && !empty($conf->workflow->enabled) && getDolGlobalString('WORKFLOW_INVOICE_CLASSIFY_BILLED_PROPAL')) {
 				$object->fetchObjectLinked('', 'propal', $object->id, $object->element);
-				if (!empty($object->linkedObjects)) {
+				if (!empty($object->linkedObjects['propal'])) {	// MMI RM3792 : la clé peut manquer (commande liée sans devis)
 					$totalonlinkedelements = 0;
 					foreach ($object->linkedObjects['propal'] as $element) {
 						if ($element->statut == Propal::STATUS_SIGNED || $element->statut == Propal::STATUS_BILLED) {
@@ -375,7 +375,7 @@ class InterfaceWorkflowManager extends DolibarrTriggers
 
 			if (isModEnabled('order') && getDolGlobalString('WORKFLOW_INVOICE_CLASSIFY_BILLED_ORDER')) {
 				$object->fetchObjectLinked('', 'commande', $object->id, $object->element);
-				if (!empty($object->linkedObjects)) {
+				if (!empty($object->linkedObjects['commande'])) {	// MMI RM3792 : la clé peut manquer (commande liée sans devis)
 					$totalonlinkedelements = 0;
 					foreach ($object->linkedObjects['commande'] as $element) {
 						if ($element->statut == Commande::STATUS_VALIDATED || $element->statut == Commande::STATUS_SHIPMENTONPROCESS || $element->statut == Commande::STATUS_CLOSED) {
