@@ -95,3 +95,9 @@ phpstan_custom.neon
 
 # ignore .htaccess files
 .htaccess
+
+# MMI RM3621 : fichiers propres à chaque instance (prod iso GitLab)
+/documents
+# copies posées dans le cœur à l'activation des modules (dropdownmenu, sfycustom)
+/htdocs/core/menus/standard/dropdown_responsive_menu*.php
+/htdocs/core/modules/societe/mod_codecompta_sfy*.php
