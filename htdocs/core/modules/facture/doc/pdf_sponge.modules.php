@@ -883,7 +883,7 @@ class pdf_sponge extends ModelePDFFactures
 
 					// Total excl tax line (HT)
 					if ($this->getColumnStatus('totalexcltax')) {
-						$total_excl_tax = number_format(round(pdf_getlinetotalexcltax($object, $i, $outputlangs, $hidedetails), 2), 2, ',', ' ');
+						$total_excl_tax = number_format(round((float) pdf_getlinetotalexcltax($object, $i, $outputlangs, $hidedetails), 2), 2, ',', ' ');
 						$total_excl_tax = pdf_getlinetotalexcltax($object, $i, $outputlangs, $hidedetails);
 						// MMI Hack : Hooks does not permit to retrieve infos
 						if ($this->situationinvoice && $conf->mmidocuments->enabled && $total_excl_tax != ' ' && $object->lines[$i]->situation_percent>0) {
