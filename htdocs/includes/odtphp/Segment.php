@@ -253,7 +253,7 @@ class Segment implements IteratorAggregate, Countable
 		// Set the width and height of the page
 		list ($width, $height) = $size;
         // Added by MMI Mathieu Moulin iProspective
-        if (preg_match('/produit/', $value)) {
+        if (getDolGlobalString('MMI_DOCUMENTS_ODT_PRODUCT_LOGO', '1') && preg_match('/produit/', $value)) {
             if (preg_match('/logo2$/', $key)) {
                 $width = 75*Odf::PIXEL_TO_CM;
                 $height = 75*Odf::PIXEL_TO_CM;
