@@ -1699,10 +1699,12 @@ function dol_string_unaccent($str)
 		'%C3%BD' => 'y', '%C3%BF' => 'y'
 		);
 		$string = strtr($string, $replacements);
-		$replacements = [];
-		foreach(['%CC%8','%CC%9','%CC%A','%CC%B','%CD%8','%CD%9','%CD%A'] as $i) foreach([0,1,2,3,4,5,6,7,8,9,'A','B','C','D','E','F'] as $j)
-				$replacements["$i$j"] = '';
-		$string = strtr($string, $replacements);
+		if (getDolGlobalString('MMI_CORE_UNACCENT_STRIP_COMBINING', '1')) {
+			$replacements = [];
+			foreach(['%CC%8','%CC%9','%CC%A','%CC%B','%CD%8','%CD%9','%CD%A'] as $i) foreach([0,1,2,3,4,5,6,7,8,9,'A','B','C','D','E','F'] as $j)
+					$replacements["$i$j"] = '';
+			$string = strtr($string, $replacements);
+		}
 		return rawurldecode($string);
 	} else {
 		// See http://www.ascii-code.com/
@@ -3173,7 +3175,7 @@ function dol_format_address($object, $withcountry = 0, $sep = "\n", $outputlangs
 	}
 	// Added by MMI Mathieu Moulin iProspective
 	// MMIPrestaSync : Complément d'adresse
-	if (!empty($object->array_options['options_p_address2'])) {
+	if (getDolGlobalString('MMI_PRESTASYNC_ADDRESS2', '1') && !empty($object->array_options['options_p_address2'])) {
 		$ret .= (empty($object->address) ? '' : ($ret ? $sep : '').$object->array_options['options_p_address2']);
 	}
 	// Zip/Town/State
@@ -9178,7 +9180,7 @@ function getCommonSubstitutionArray($outputlangs, $onlykey = 0, $exclude = null,
 
 				$amounttouse = 0;
 				$typeforonlinepayment = 'free';
-				if (is_object($object) && $object->element == 'propal') {
+				if (getDolGlobalString('MMI_PAYMENTS_PROPAL_ONLINE', '1') && is_object($object) && $object->element == 'propal') {
 					$typeforonlinepayment = 'propal';
 				}
 				if (is_object($object) && $object->element == 'commande') {

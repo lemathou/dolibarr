@@ -371,7 +371,7 @@ class Paiement extends CommonObject
 
 		// Added by MMI Mathieu Moulin iProspective
 		// MMIPayment for order & propal : Permit to specify only an amount
-		if (empty($amounts) && !empty($this->amount)) {
+		if (getDolGlobalString('MMI_PAYMENTS_AMOUNT_ONLY', '1') && empty($amounts) && !empty($this->amount)) {
 			$totalamount = $this->amount;
 			$totalamount_converted = $this->amount;
 		}
