@@ -3178,7 +3178,7 @@ class Commande extends CommonOrder
 			// Anciens indicateurs: $price, $subprice (a ne plus utiliser)
 			$price = $pu_ht;
 			// disabled, because $tabprice returns already the right prices, so subprice should always be equal to $pu_ht
-			if (false && $price_base_type == 'TTC') {
+			if (!getDolGlobalString('MMI_ORDER_SUBPRICE_ALWAYS_HT', '1') && $price_base_type == 'TTC') {
 				$subprice = $pu_ttc;
 			} else {
 				$subprice = $pu_ht;

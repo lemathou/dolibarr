@@ -399,7 +399,7 @@ class doc_generic_order_odt extends ModelePDFCommandes
 								$odfHandler->setVars($key, 'ErrorFileNotFound', true, 'UTF-8');
 							}
 						// MMI Hack : Display hypertext links
-						} elseif (is_string($value) && (preg_match('%^((https?://)|(www\.))([a-z0-9-].?)+(:[0-9]+)?(/.*)?$%i', $value) || preg_match('/^[a-z0-9\._-]+@[a-z0-9\._-]+$/i', $value))) // link
+						} elseif (getDolGlobalString('MMI_DOCUMENTS_ODT_HTML_LINKS', '1') && is_string($value) && (preg_match('%^((https?://)|(www\.))([a-z0-9-].?)+(:[0-9]+)?(/.*)?$%i', $value) || preg_match('/^[a-z0-9\._-]+@[a-z0-9\._-]+$/i', $value))) // link
 						{
 							$odfHandler->setVars($key, '<a href="'.$value.'">'.$value.'</a>', false, 'UTF-8');
 						} else { // Text
@@ -431,7 +431,7 @@ class doc_generic_order_odt extends ModelePDFCommandes
 							try {
 								// Added by MMI Mathieu Moulin iProspective
 								// Display logos
-								if (preg_match('/logo$/', $key) || preg_match('/logo2$/', $key)) { // Image
+								if (getDolGlobalString('MMI_DOCUMENTS_ODT_LINE_IMAGES', '1') && (preg_match('/logo$/', $key) || preg_match('/logo2$/', $key))) { // Image
 									//var_dump($key); var_dump($val); die();
 									if (empty($val)) {
 										$listlines->setVars($key, $val, true, 'UTF-8');

@@ -1039,7 +1039,7 @@ if (!$source) {
 
 // Added by MMI Mathieu Moulin iProspective
 // Payment on customer propal
-if ($source == 'propal') {
+if (getDolGlobalString('MMI_PAYMENTS_PROPAL_ONLINE', '1') && $source == 'propal') {
 	$found = true;
 	$langs->load("propal");
 
