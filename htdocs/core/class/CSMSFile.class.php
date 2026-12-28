@@ -80,6 +80,13 @@ class CSMSFile
 
 	public $fk_project;
 
+	// MMI Hack (RM4401) : objet lié au SMS (devis, commande…), transmis au gestionnaire d'envoi
+	// pour que l'événement d'agenda soit rattaché à l'objet et pas seulement au tiers.
+	/** @var int */
+	public $fk_element;
+	/** @var string */
+	public $elementtype;
+
 	public $deliveryreceipt;
 
 
@@ -185,6 +192,13 @@ class CSMSFile
 						$sms->contact_id = $this->contact_id;
 						$sms->member_id = $this->member_id;
 						$sms->fk_project = $this->fk_project;
+						// MMI Hack (RM4401) : objet lié (le gestionnaire mmibrevo le reporte sur l'événement AC_SMS)
+						if (property_exists($sms, 'fk_element')) {
+							$sms->fk_element = $this->fk_element;
+						}
+						if (property_exists($sms, 'elementtype')) {
+							$sms->elementtype = $this->elementtype;
+						}
 
 						$res = $sms->SmsSend();
 
