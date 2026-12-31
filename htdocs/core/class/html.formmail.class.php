@@ -1006,6 +1006,9 @@ class FormMail extends Form
 				} else {
 					$langs->loadLangs(array('paypal', 'other'));
 					$typeforonlinepayment = 'free';
+					if (getDolGlobalString('MMI_PAYMENTS_PROPAL_ONLINE', '1') && ($this->param["models"] == 'propal' || $this->param["models"] == 'propal_send')) {
+						$typeforonlinepayment = 'propal'; // TODO use detection on something else than template
+					}
 					if ($this->param["models"] == 'order' || $this->param["models"] == 'order_send') {
 						$typeforonlinepayment = 'order'; // TODO use detection on something else than template
 					}

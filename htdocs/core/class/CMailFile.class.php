@@ -51,6 +51,7 @@ class CMailFile
 	 * @deprecated Seems unused, update if used
 	 */
 	public $sendsetup;
+	public $sendoptions = [];
 
 	/**
 	 * @var string Subject of email

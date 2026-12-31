@@ -1054,7 +1054,7 @@ if (is_object($objcanvas) && $objcanvas->displayCanvasExists($canvasdisplayactio
 			}
 		}
 		// Prospect / Customer
-		if (GETPOST("type", 'aZ') == 'c') {
+		if (GETPOST("type", 'aZ') == 'c' || (getDolGlobalString('THIRDPARTY_CUSTOMER_BY_DEFAULT') && empty(GETPOST("type", 'aZ')))) {
 			if (getDolGlobalInt('THIRDPARTY_CUSTOMERTYPE_BY_DEFAULT')) {
 				$object->client = getDolGlobalInt('THIRDPARTY_CUSTOMERTYPE_BY_DEFAULT');
 			} else {
@@ -1071,6 +1071,9 @@ if (is_object($objcanvas) && $objcanvas->displayCanvasExists($canvasdisplayactio
 
 		if ((isModEnabled("supplier_order") || isModEnabled("supplier_invoice")) && (GETPOST("type") == 'f' || (GETPOST("type") == '' && getDolGlobalString('THIRDPARTY_SUPPLIER_BY_DEFAULT')))) {
 			$object->fournisseur = 1;
+		}
+		if (getDolGlobalString('THIRDPARTY_CUSTOMER_BY_DEFAULT') && empty(GETPOST("type", 'aZ'))) {
+			$object->fournisseur = 0;
 		}
 
 		$object->name = GETPOST('name', 'alphanohtml');
@@ -1576,6 +1579,7 @@ if (is_object($objcanvas) && $objcanvas->displayCanvasExists($canvasdisplayactio
 
 			if ((isModEnabled("fournisseur") && $user->hasRight('fournisseur', 'lire') && !getDolGlobalString('MAIN_USE_NEW_SUPPLIERMOD')) || (isModEnabled("supplier_order") && $user->hasRight('supplier_order', 'lire')) || (isModEnabled("supplier_invoice") && $user->hasRight('supplier_invoice', 'lire'))
 				|| (isModEnabled('supplier_proposal') && $user->hasRight('supplier_proposal', 'lire'))) {
+
 				if ($conf->browser->layout == 'phone') {
 					print '<td colspan="2"></td>';
 					print '</tr><tr>';

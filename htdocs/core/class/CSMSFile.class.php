@@ -104,6 +104,13 @@ class CSMSFile
 	 */
 	public $fk_project;
 
+	// MMI Hack (RM4401) : objet lié au SMS (devis, commande…), transmis au gestionnaire d'envoi
+	// pour que l'événement d'agenda soit rattaché à l'objet et pas seulement au tiers.
+	/** @var int */
+	public $fk_element;
+	/** @var string */
+	public $elementtype;
+
 	/**
 	 * @var int
 	 */
@@ -140,6 +147,8 @@ class CSMSFile
 			throw new Exception('No SMS Engine defined');
 		}
 
+		if ($sms_intl_prefix=getDolGlobalString('MAIN_MAIL_SMS_INTL_PREFIX_DEFAULT'))
+			$to = $this->tel_international($to, $sms_intl_prefix);
 		dol_syslog("CSMSFile::CSMSFile: MAIN_SMS_SENDMODE=".getDolGlobalString('MAIN_SMS_SENDMODE')." charset=".$conf->file->character_set_client." from=".$from.", to=".$to.", msg length=".strlen($msg), LOG_DEBUG);
 		dol_syslog("CSMSFile::CSMSFile: deferred=".$deferred." priority=".$priority." class=".$class, LOG_DEBUG);
 
@@ -211,6 +220,13 @@ class CSMSFile
 						$sms->contact_id = $this->contact_id;
 						$sms->member_id = $this->member_id;
 						$sms->fk_project = $this->fk_project;
+						// MMI Hack (RM4401) : objet lié (le gestionnaire mmibrevo le reporte sur l'événement AC_SMS)
+						if (property_exists($sms, 'fk_element')) {
+							$sms->fk_element = $this->fk_element;
+						}
+						if (property_exists($sms, 'elementtype')) {
+							$sms->elementtype = $this->elementtype;
+						}
 
 						$res = $sms->SmsSend();
 
@@ -304,5 +320,17 @@ class CSMSFile
 			fclose($fp);
 			dolChmod($outputfile);
 		}
+	}
+
+	// Added by MMI Mathieu Moulin iProspective
+	function tel_international($value, $prefix='') {
+		if (empty($prefix))
+			$prefix = getDolGlobalString('MAIN_MAIL_SMS_INTL_PREFIX_DEFAULT');
+		$value = str_replace([' ', '.', '-'], ['', '', ''], $value);
+		if (substr($value, 0, 2)=='00')
+			$value = '+'.substr($value, 2);
+		if (substr($value, 0, 1)=='0')
+			$value = $prefix.substr($value, 1);
+		return $value;
 	}
 }

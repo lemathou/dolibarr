@@ -177,6 +177,44 @@ if ($action == 'fetch' && !empty($id)) {
 			}
 		}
 
+		// MMI — prix selon la DDM des lots du produit.
+		//
+		// Ce bloc portait la règle EN DUR : deux bandes (date courte, antigaspi) et leurs
+		// remises, lues dans des constantes nommées. Il ignorait la bande « dernière minute »,
+		// si bien qu'un lot dépassé de 71 jours repartait à −25 % au lieu de −70 %. Une règle
+		// métier dans le cœur ne suit pas celle du module : elle en diverge en silence.
+		//
+		// Il ne reste ici qu'un point d'extension, volontairement générique — aucun nom de
+		// module, aucune constante métier. Le module qui répond fournit prix, remise et
+		// quantité ; ce fichier ne fait que les appliquer. Patch à reporter aux montées de
+		// version de Dolibarr (cf. knowledge/dolibarr/mep.md).
+		if (is_object($hookmanager)) {
+			$hookmanager->initHooks(array('productajax'));
+			$parameters = array('id' => $id, 'object' => $object, 'price_level' => isset($price_level) ? $price_level : 0);
+			$reshook = $hookmanager->executeHooks('productAjaxPrice', $parameters, $object, $action);
+			if ($reshook > 0 && !empty($hookmanager->resArray) && is_array($hookmanager->resArray)) {
+				$r = $hookmanager->resArray;
+				$found = true;
+				if (isset($r['price_ht'])) { $outprice_ht = $r['price_ht']; }
+				if (isset($r['price_ttc'])) { $outprice_ttc = $r['price_ttc']; }
+				if (isset($r['discount'])) { $outdiscount = $r['discount']; }
+				if (isset($r['qty'])) { $outqty = $r['qty']; }
+				if (isset($r['price_base_type'])) { $outpricebasetype = $r['price_base_type']; }
+				// La TVA se NORMALISE, comme partout ailleurs dans ce fichier : le champ du
+				// formulaire est un <select> dont les options valent « 5.5 », pas « 5.500 ».
+				// Une valeur brute n'y correspond à aucune option, `val()` ne change alors rien
+				// et la ligne part au taux par défaut — 20 % au lieu de 5,5 %, constaté en
+				// production le 2026-10-21 (commande CO2610-018743). Il faut les DEUX formes :
+				// `tva_tx` pour la sélection, `tva_tx_formated` pour l'affichage, sans quoi
+				// cette dernière reste à 0.
+				if (isset($r['tva_tx'])) {
+					$outtva_tx = price2num($r['tva_tx']);
+					$outtva_tx_formated = price($r['tva_tx']);
+				}
+				if (isset($r['default_vat_code'])) { $outdefault_vat_code = $r['default_vat_code']; }
+			}
+		}
+
 		// Multiprice (1 price per level)
 		if (!$found && isset($price_level) && $price_level >= 1 && (getDolGlobalString('PRODUIT_MULTIPRICES') || getDolGlobalString('PRODUIT_CUSTOMER_PRICES_BY_QTY_MULTIPRICES') || getDolGlobalString('PRODUIT_CUSTOMER_PRICES_AND_MULTIPRICES'))) { // If we need a particular price level (from 1 to 6)
 			$sql = "SELECT price, price_ttc, price_base_type,";
@@ -294,6 +332,10 @@ if ($action == 'fetch' && !empty($id)) {
 			'fk_unit' => $object->fk_unit,
 			'array_options'=>$object->array_options
 		);
+		if (!empty($sellby)) {
+			$outjson['sellby'] = $sellby;
+			$outjson['lot_qty'] = $lot_qty;
+		}
 	}
 
 	echo json_encode($outjson);

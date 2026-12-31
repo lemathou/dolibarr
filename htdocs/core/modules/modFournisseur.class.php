@@ -582,6 +582,11 @@ class modFournisseur extends DolibarrModules
 			'p.ref' => 'product', 'p.label' => 'product', 'project.rowid' => 'project', 'project.ref' => 'project', 'project.title' => 'project'
 		);
 		$this->export_dependencies_array[$r] = array('order_line' => 'fd.rowid', 'product' => 'fd.rowid'); // To add unique key if we ask a field of a child to avoid the DISTINCT to discard them
+		if (getDolGlobalString('MMI_PRODUCT_SUPPLIER_LIST_BARCODE', '1')) {
+			$this->export_fields_array[$r]['p.barcode'] = 'BarcodeValue';
+			$this->export_TypeFields_array[$r]['p.barcode'] = 'Text';
+			$this->export_entities_array[$r]['p.barcode'] = 'product';
+		}
 		// Add extra fields object
 		$keyforselect = 'commande_fournisseur';
 		$keyforelement = 'order';

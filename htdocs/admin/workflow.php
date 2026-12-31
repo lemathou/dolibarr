@@ -44,7 +44,7 @@ if (!$user->admin) {
 }
 
 // Load translation files required by the page
-$langs->loadLangs(array("admin", "workflow", "propal", "workflow", "orders", "supplier_proposal", "receptions", "errors", 'sendings'));
+$langs->loadLangs(array("admin", "workflow", "propal", "workflow", "orders", "supplier_proposal", "receptions", "errors", 'sendings', "mmiworkflow@mmiworkflow"));
 
 $action = GETPOST('action', 'aZ09');
 
@@ -73,6 +73,12 @@ $workflowcodes = array(
 	'WORKFLOW_PROPAL_AUTOCREATE_ORDER' => array(
 		'family' => 'create',
 		'position' => 10,
+		'enabled' => (isModEnabled("propal") && isModEnabled('order')),
+		'picto' => 'order'
+	),
+	'WORKFLOW_PROPAL_AUTOCREATE_ORDER_IFNOTEXISTS' => array(
+		'family' => 'create',
+		'position' => 11,
 		'enabled' => (isModEnabled("propal") && isModEnabled('order')),
 		'picto' => 'order'
 	),

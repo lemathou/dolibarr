@@ -598,7 +598,7 @@ if (dol_strlen($canvas) > 0) {
 }
 
 // Search for tag/category ($searchCategoryProductList is an array of ID)
-if (!empty($searchCategoryProductList)) {
+if (!empty($searchCategoryProductList) && empty(getDolGlobalInt('MMI_PRODUCT_CATSEARCH_SUBCAT'))) {
 	$searchCategoryProductSqlList = array();
 	$listofcategoryid = '';
 	foreach ($searchCategoryProductList as $searchCategoryProduct) {
@@ -613,7 +613,7 @@ if (!empty($searchCategoryProductList)) {
 		}
 	}
 	if ($listofcategoryid) {
-		$searchCategoryProductSqlList[] = " EXISTS (SELECT ck.fk_product FROM ".MAIN_DB_PREFIX."categorie_product as ck WHERE p.rowid = ck.fk_product AND ck.fk_categorie IN (".$db->sanitize($listofcategoryid)."))";
+			$searchCategoryProductSqlList[] = " EXISTS (SELECT ck.fk_product FROM ".MAIN_DB_PREFIX."categorie_product as ck WHERE p.rowid = ck.fk_product AND ck.fk_categorie IN (".$db->sanitize($listofcategoryid)."))";
 	}
 	if ($searchCategoryProductOperator == 1) {
 		if (!empty($searchCategoryProductSqlList)) {
@@ -1745,7 +1745,7 @@ while ($i < $imaxinloop) {
 
 		// Label
 		if (!empty($arrayfields['p.label']['checked'])) {
-			print '<td class="tdoverflowmax200" title="'.dol_escape_htmltag($product_static->label).'">'.$product_static->label.'</td>';
+			print '<td class="tdoverflowmax'.(getDolGlobalInt('PRODUCT_LIST_LABEL_WIDTH') ?: '200').'" title="'.dol_escape_htmltag($product_static->label).'">'.$product_static->label.'</td>';
 			if (!$i) {
 				$totalarray['nbfield']++;
 			}

@@ -91,7 +91,6 @@ ConfirmMassSignature=Confirmation de signature en masse
 ConfirmMassSignatureQuestion=Êtes-vous sûr de vouloir signer les enregistrements sélectionnés ?
 ConfirmMassValidation=Confirmation de validation en masse
 ConfirmMassValidationQuestion=Etes vous sûrs de vouloir valider les enregistrements sélectionnés ?
-ConfirmRefusePropal=Êtes-vous sûr de vouloir refuser cette proposition ?
 ContractSigned=Contrat signé
 DefaultModelPropalClosed=Modèle par défaut lors de la clôture d'une proposition commerciale (non facturée)
 DefaultModelPropalCreate=Modèle par défaut à la création

@@ -252,6 +252,11 @@ class Odf
 				$odtResult .= $text;
 			} elseif (isset($tag['name'])) {
 				switch ($tag['name']) {
+					case 'a':
+						if (getDolGlobalString('MMI_DOCUMENTS_ODT_HTML_LINKS', '1')) {
+							$odtResult = '<text:a xlink:type="simple" xlink:href="'.(is_numeric(strpos($tag['innerText'], '@')) ?'mailto:'.$tag['innerText'] :$tag['innerText']).'" office:name="">'.$this->encode_chars($tag['innerText'], $encode, $charset).'</text:a>';
+						}
+						break;
 					case 'br':
 						$odtResult .= '<text:line-break/>';
 						break;
@@ -275,6 +280,10 @@ class Odf
 					case 'sup':
 						$odtResult .= '<text:span text:style-name="supText">' . ($tag['children'] != null ? $this->_replaceHtmlWithOdtTag($tag['children'], $customStyles, $fontDeclarations, $encode) : $this->encode_chars($tag['innerText'], $encode, $charset)) . '</text:span>';
 						break;
+					case 'p':
+						if (!getDolGlobalString('MMI_DOCUMENTS_ODT_HTML_LINKS', '1')) {
+							break;
+						}
 					case 'span':
 						if (isset($tag['attributes']['style'])) {
 							$odtStyles = '';

@@ -46,6 +46,9 @@ htdocs/.well-known/apple-developer-merchantid-domain-association
 /factory/
 /output/
 
+# MMI Mathieu Moulin iProspective
+htdocs/.user.ini
+
 # Node Modules
 build/yarn-error.log
 build/node_modules/
@@ -111,3 +114,9 @@ docs/superpowers/
 # Agent-managed git worktrees
 .worktrees/
 /AGENTS.md
+
+# MMI RM3621 : fichiers propres à chaque instance (prod iso GitLab)
+/documents
+# copies posées dans le cœur à l'activation des modules (dropdownmenu, sfycustom)
+/htdocs/core/menus/standard/dropdown_responsive_menu*.php
+/htdocs/core/modules/societe/mod_codecompta_sfy*.php
